@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Santosh B Kori — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&family=Clash+Display:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg: #050810;
+  --bg2: #0a0f1e;
+  --bg3: #0d1428;
+  --neon: #00f5c4;
+  --neon2: #7c3aed;
+  --neon3: #f59e0b;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --glass: rgba(255,255,255,0.04);
+  --glass-border: rgba(255,255,255,0.08);
+  --glow: 0 0 40px rgba(0,245,196,0.15);
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Outfit', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Particle canvas */
+#particles { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+/* Grid overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,245,196,0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,245,196,0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Cursor */
+.cursor {
+  position: fixed;
+  width: 8px; height: 8px;
+  background: var(--neon);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  box-shadow: 0 0 12px var(--neon), 0 0 24px rgba(0,245,196,0.5);
+  transition: width 0.2s, height 0.2s;
+}
+.cursor-trail {
+  position: fixed;
+  width: 32px; height: 32px;
+  border: 1px solid rgba(0,245,196,0.4);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: transform 0.1s ease-out;
+}
+
+/* Nav */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 1.25rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  background: rgba(5,8,16,0.7);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+.nav-logo {
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem; font-weight: 700;
+  color: var(--neon);
+  text-decoration: none;
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 20px rgba(0,245,196,0.6);
+}
+.nav-links { display: flex; gap: 2rem; list-style: none; }
+.nav-links a {
+  font-size: 0.78rem; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.25s, text-shadow 0.25s;
+  font-family: 'Space Mono', monospace;
+}
+.nav-links a:hover { color: var(--neon); text-shadow: 0 0 12px rgba(0,245,196,0.8); }
+
+/* Hero */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 8rem 3rem 4rem;
+  position: relative; z-index: 1;
+}
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.72rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--neon);
+  margin-bottom: 1.5rem;
+  opacity: 0; animation: slideIn 0.7s ease forwards; animation-delay: 0.2s;
+}
+.hero-tag::before {
+  content: '';
+  width: 32px; height: 1px;
+  background: var(--neon);
+  box-shadow: 0 0 8px var(--neon);
+}
+.hero-name {
+  font-size: clamp(3.5rem, 8vw, 7rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  margin-bottom: 0.5rem;
+  opacity: 0; animation: slideIn 0.7s ease forwards; animation-delay: 0.35s;
+}
+.hero-name .line2 {
+  display: block;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(0,245,196,0.6);
+  position: relative;
+}
+.hero-name .line2.glitch {
+  animation: glitch 4s infinite;
+}
+@keyframes glitch {
+  0%,94%,100% { transform: none; text-shadow: none; }
+  95% { transform: translateX(-3px); text-shadow: 3px 0 var(--neon); }
+  96% { transform: translateX(3px); text-shadow: -3px 0 #f59e0b; }
+  97% { transform: translateX(-2px); text-shadow: 2px 0 var(--neon2); }
+  98% { transform: translateX(0); }
+}
+.hero-role {
+  font-family: 'Space Mono', monospace;
+  font-size: 1rem; font-weight: 400;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  margin-bottom: 2rem;
+  margin-top: 1rem;
+  opacity: 0; animation: slideIn 0.7s ease forwards; animation-delay: 0.5s;
+}
+.hero-role span { color: var(--neon3); }
+.hero-desc {
+  max-width: 50ch; font-size: 1rem; line-height: 1.75; color: var(--muted);
+  margin-bottom: 3rem;
+  opacity: 0; animation: slideIn 0.7s ease forwards; animation-delay: 0.6s;
+}
+.hero-btns {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  opacity: 0; animation: slideIn 0.7s ease forwards; animation-delay: 0.75s;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--neon); color: #050810;
+  padding: 0.85rem 2rem; border-radius: 4px;
+  font-weight: 700; font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase;
+  text-decoration: none;
+  transition: box-shadow 0.3s, transform 0.3s;
+  font-family: 'Space Mono', monospace;
+}
+.btn-primary:hover { box-shadow: 0 0 30px rgba(0,245,196,0.5), 0 0 60px rgba(0,245,196,0.2); transform: translateY(-2px); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: transparent; color: var(--text);
+  padding: 0.85rem 2rem; border-radius: 4px;
+  border: 1px solid var(--glass-border);
+  font-weight: 500; font-size: 0.85rem; letter-spacing: 0.08em;
+  text-decoration: none;
+  transition: border-color 0.3s, color 0.3s, background 0.3s;
+}
+.btn-secondary:hover { border-color: var(--neon); color: var(--neon); background: rgba(0,245,196,0.05); }
+
+/* Floating stats */
+.hero-stats {
+  position: absolute; right: 3rem; top: 50%;
+  transform: translateY(-50%);
+  display: flex; flex-direction: column; gap: 1rem;
+  opacity: 0; animation: fadeIn 1s ease forwards; animation-delay: 1s;
+}
+.stat-box {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.5rem;
+  text-align: center;
+  backdrop-filter: blur(12px);
+  transition: border-color 0.3s, transform 0.3s;
+  min-width: 120px;
+}
+.stat-box:hover { border-color: rgba(0,245,196,0.3); transform: translateX(-4px); }
+.stat-num {
+  font-size: 1.8rem; font-weight: 800;
+  color: var(--neon);
+  text-shadow: 0 0 20px rgba(0,245,196,0.5);
+  display: block;
+}
+.stat-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--muted); display: block; margin-top: 0.25rem;
+}
+
+/* Scroll indicator */
+.scroll-hint {
+  position: absolute; bottom: 2rem; left: 50%; transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.15em; color: var(--muted);
+  animation: bounce 2s ease infinite;
+}
+.scroll-hint::after {
+  content: ''; width: 1px; height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+}
+@keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(6px); } }
+
+@keyframes slideIn {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Section */
+section { padding: 6rem 3rem; position: relative; z-index: 1; }
+.sec-header { margin-bottom: 3.5rem; }
+.sec-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--neon); margin-bottom: 0.5rem; display: block;
+}
+.sec-title {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  font-weight: 800; letter-spacing: -0.03em; line-height: 1.1;
+}
+.sec-title em { color: var(--neon); font-style: normal; }
+.sec-line {
+  width: 60px; height: 2px;
+  background: var(--neon);
+  box-shadow: 0 0 12px rgba(0,245,196,0.6);
+  margin-top: 1rem;
+}
+
+/* Skills */
+#skills { background: var(--bg2); }
+.skills-wrap {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1px;
+  border: 1px solid var(--glass-border);
+  border-radius: 16px; overflow: hidden;
+}
+.skill-item {
+  padding: 1.75rem;
+  background: var(--glass);
+  display: flex; flex-direction: column; gap: 0.75rem;
+  transition: background 0.3s;
+  position: relative; overflow: hidden;
+}
+.skill-item::after {
+  content: attr(data-skill);
+  position: absolute; right: -10px; bottom: -10px;
+  font-size: 4rem; font-weight: 900; opacity: 0.04;
+  color: var(--neon); pointer-events: none; line-height: 1;
+  font-family: 'Space Mono', monospace;
+}
+.skill-item:hover { background: rgba(0,245,196,0.05); }
+.skill-icon {
+  width: 40px; height: 40px;
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem;
+  background: var(--glass);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.skill-item:hover .skill-icon { border-color: rgba(0,245,196,0.4); box-shadow: 0 0 16px rgba(0,245,196,0.15); }
+.skill-name { font-size: 1rem; font-weight: 700; }
+.skill-cat {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--muted);
+}
+.skill-progress { height: 2px; background: rgba(255,255,255,0.06); border-radius: 2px; overflow: hidden; }
+.skill-fill {
+  height: 100%; background: var(--neon);
+  box-shadow: 0 0 8px rgba(0,245,196,0.6);
+  transform-origin: left; transform: scaleX(0);
+  transition: transform 1.2s cubic-bezier(0.16,1,0.3,1);
+  border-radius: 2px;
+}
+.skill-fill.go { transform: scaleX(1); }
+
+/* Projects */
+.projects-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.proj-card {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 1.75rem;
+  transition: border-color 0.4s, transform 0.4s, box-shadow 0.4s;
+  position: relative; overflow: hidden;
+  cursor: pointer;
+}
+.proj-card::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(0,245,196,0.06), transparent 70%);
+  opacity: 0; transition: opacity 0.4s;
+}
+.proj-card:hover { border-color: rgba(0,245,196,0.3); transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.4), 0 0 30px rgba(0,245,196,0.08); }
+.proj-card:hover::before { opacity: 1; }
+.proj-card.big { grid-column: span 2; }
+.proj-header {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+.proj-num {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; color: var(--neon); letter-spacing: 0.1em;
+}
+.proj-arrow {
+  width: 32px; height: 32px;
+  border: 1px solid var(--glass-border);
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; color: var(--muted);
+  transition: border-color 0.3s, color 0.3s, transform 0.3s;
+}
+.proj-card:hover .proj-arrow { border-color: var(--neon); color: var(--neon); transform: rotate(45deg); }
+.proj-title { font-size: 1.1rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.75rem; letter-spacing: -0.01em; }
+.proj-desc { font-size: 0.85rem; line-height: 1.7; color: var(--muted); margin-bottom: 1.5rem; }
+.proj-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ptag {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.3rem 0.7rem;
+  background: rgba(0,245,196,0.06);
+  border: 1px solid rgba(0,245,196,0.15);
+  border-radius: 4px; color: var(--neon);
+}
+
+/* Education */
+#education { background: var(--bg2); }
+.edu-list { display: flex; flex-direction: column; gap: 1px; }
+.edu-row {
+  display: grid; grid-template-columns: auto 1fr auto;
+  align-items: center; gap: 2rem;
+  padding: 2rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px; margin-bottom: 1px;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.edu-row:hover { border-color: rgba(0,245,196,0.25); transform: translateX(6px); }
+.edu-index {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem; color: var(--muted);
+  min-width: 2ch; text-align: right;
+}
+.edu-main h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.3rem; }
+.edu-main p { font-size: 0.85rem; color: var(--muted); }
+.edu-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.4rem 0.8rem;
+  background: rgba(0,245,196,0.06);
+  border: 1px solid rgba(0,245,196,0.15);
+  border-radius: 4px; color: var(--neon);
+  white-space: nowrap;
+}
+
+/* Certificate */
+.cert-wrap {
+  display: flex; align-items: stretch;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px; overflow: hidden;
+  max-width: 680px;
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.cert-wrap:hover { border-color: rgba(0,245,196,0.35); box-shadow: 0 0 40px rgba(0,245,196,0.08); }
+.cert-side {
+  width: 6px;
+  background: var(--neon);
+  box-shadow: 0 0 20px rgba(0,245,196,0.5);
+  flex-shrink: 0;
+}
+.cert-body { padding: 2rem; }
+.cert-label {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+  color: var(--neon); margin-bottom: 0.5rem;
+}
+.cert-body h3 { font-size: 1.15rem; font-weight: 700; margin-bottom: 0.4rem; }
+.cert-body p { font-size: 0.85rem; color: var(--muted); }
+
+/* Interests & Languages */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; }
+.chip-group { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.25rem; }
+.chip {
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 100px;
+  font-size: 0.85rem; font-weight: 500;
+  background: var(--glass);
+  transition: border-color 0.3s, color 0.3s, box-shadow 0.3s, transform 0.3s;
+  cursor: default;
+}
+.chip:hover { border-color: rgba(0,245,196,0.4); color: var(--neon); box-shadow: 0 0 16px rgba(0,245,196,0.1); transform: scale(1.04); }
+
+/* Contact */
+#contact { background: var(--bg2); }
+.contact-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start; }
+.contact-left p { font-size: 1.05rem; line-height: 1.8; color: var(--muted); margin-top: 1rem; max-width: 38ch; }
+.contact-links { display: flex; flex-direction: column; gap: 1rem; margin-top: 0.5rem; }
+.clink {
+  display: flex; align-items: center; gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  text-decoration: none; color: var(--text);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.clink:hover { border-color: rgba(0,245,196,0.35); transform: translateX(6px); box-shadow: 0 0 30px rgba(0,245,196,0.06); }
+.clink-icon {
+  width: 44px; height: 44px; border-radius: 10px;
+  background: rgba(0,245,196,0.08);
+  border: 1px solid rgba(0,245,196,0.15);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.1rem; flex-shrink: 0;
+}
+.clink-info span {
+  display: block; font-family: 'Space Mono', monospace;
+  font-size: 0.6rem; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--neon); margin-bottom: 0.2rem;
+}
+.clink-info strong { font-size: 0.9rem; font-weight: 500; }
+
+/* Footer */
+footer {
+  background: var(--bg);
+  border-top: 1px solid var(--glass-border);
+  padding: 1.5rem 3rem;
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem; letter-spacing: 0.05em;
+  color: var(--muted); position: relative; z-index: 1;
+}
+footer span:first-child { color: var(--neon); }
+
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.show { opacity: 1; transform: none; }
+
+/* Terminal intro blink */
+@keyframes blink { 0%,100% { opacity: 1; } 50% { opacity: 0; } }
+.cursor-blink { animation: blink 1s step-end infinite; color: var(--neon); }
+
+/* Neon scan line */
+.scanline {
+  position: fixed; top: 0; left: 0; right: 0; height: 2px;
+  background: rgba(0,245,196,0.15);
+  z-index: 50; pointer-events: none;
+  animation: scan 6s linear infinite;
+}
+@keyframes scan { from { top: -2px; } to { top: 100vh; } }
+
+/* Divider */
+.divider { border: none; border-top: 1px solid var(--glass-border); margin: 0; }
+
+/* Typing text */
+.typing-wrap { font-family: 'Space Mono', monospace; font-size: 1rem; color: var(--muted); margin-top: 1rem; }
+
+@media (max-width: 900px) {
+  nav { padding: 1rem 1.5rem; }
+  .nav-links { display: none; }
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .hero-stats { display: none; }
+  section { padding: 4rem 1.5rem; }
+  .projects-grid { grid-template-columns: 1fr; }
+  .proj-card.big { grid-column: span 1; }
+  .two-col, .contact-wrap { grid-template-columns: 1fr; gap: 2rem; }
+  footer { flex-direction: column; gap: 0.5rem; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="scanline"></div>
+<div class="cursor" id="cur"></div>
+<div class="cursor-trail" id="trail"></div>
+
+<nav>
+  <a href="#" class="nav-logo">&lt;SBK /&gt;</a>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-tag">Available for opportunities</div>
+  <h1 class="hero-name">
+    Santosh
+    <span class="line2 glitch">B. Kori</span>
+  </h1>
+  <div class="typing-wrap" id="typing-line"><span id="typed"></span><span class="cursor-blink">_</span></div>
+  <p class="hero-desc">
+    BCA graduate from Karnataka University Dharwad. Passionate about Python, data science, and crafting meaningful digital solutions.
+  </p>
+  <div class="hero-btns">
+    <a href="#contact" class="btn-primary">Get in touch ↗</a>
+    <a href="#projects" class="btn-secondary">View work →</a>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-box">
+      <span class="stat-num">5+</span>
+      <span class="stat-label">Skills</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">1</span>
+      <span class="stat-label">Internship</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">3</span>
+      <span class="stat-label">Languages</span>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-header reveal">
+    <span class="sec-num">// 01 — Skills</span>
+    <h2 class="sec-title">Technical <em>Arsenal</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="skills-wrap reveal" id="skills-grid">
+    <div class="skill-item" data-skill="PY">
+      <div class="skill-icon">🐍</div>
+      <div class="skill-name">Python</div>
+      <div class="skill-cat">Language</div>
+      <div class="skill-progress"><div class="skill-fill" data-w="0.82"></div></div>
+    </div>
+    <div class="skill-item" data-skill="DB">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">MySQL</div>
+      <div class="skill-cat">Database</div>
+      <div class="skill-progress"><div class="skill-fill" data-w="0.72"></div></div>
+    </div>
+    <div class="skill-item" data-skill="HT">
+      <div class="skill-icon">🌐</div>
+      <div class="skill-name">HTML</div>
+      <div class="skill-cat">Markup</div>
+      <div class="skill-progress"><div class="skill-fill" data-w="0.78"></div></div>
+    </div>
+    <div class="skill-item" data-skill="CS">
+      <div class="skill-icon">🎨</div>
+      <div class="skill-name">CSS</div>
+      <div class="skill-cat">Styling</div>
+      <div class="skill-progress"><div class="skill-fill" data-w="0.7"></div></div>
+    </div>
+    <div class="skill-item" data-skill="BI">
+      <div class="skill-icon">📊</div>
+      <div class="skill-name">Power BI</div>
+      <div class="skill-cat">Analytics</div>
+      <div class="skill-progress"><div class="skill-fill" data-w="0.65"></div></div>
+    </div>
+    <div class="skill-item" data-skill="DS">
+      <div class="skill-icon">🔬</div>
+      <div class="skill-name">Data Science</div>
+      <div class="skill-cat">Domain</div>
+      <div class="skill-progress"><div class="skill-fill" data-w="0.6"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="sec-header reveal">
+    <span class="sec-num">// 02 — Projects</span>
+    <h2 class="sec-title">Featured <em>Work</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="projects-grid">
+    <div class="proj-card big reveal">
+      <div class="proj-header">
+        <span class="proj-num">PROJECT_01</span>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <h3 class="proj-title">Website Performance & Visitor Behavior Tracker</h3>
+      <p class="proj-desc">A comprehensive analytics platform tracking website performance metrics alongside visitor behavior patterns — delivering actionable insights for data-driven optimization decisions.</p>
+      <div class="proj-tags">
+        <span class="ptag">Python</span>
+        <span class="ptag">MySQL</span>
+        <span class="ptag">HTML/CSS</span>
+        <span class="ptag">Analytics</span>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="proj-num">PROJECT_02</span>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <h3 class="proj-title">Data Science Internship Projects</h3>
+      <p class="proj-desc">Applied data science methodologies through Apponix Academy, working on real-world analytical challenges and datasets.</p>
+      <div class="proj-tags">
+        <span class="ptag">Python</span>
+        <span class="ptag">Data Science</span>
+      </div>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-header">
+        <span class="proj-num">PROJECT_03</span>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <h3 class="proj-title">Database Design & SQL Solutions</h3>
+      <p class="proj-desc">Designed relational databases and optimized SQL queries for data retrieval, manipulation, and reporting.</p>
+      <div class="proj-tags">
+        <span class="ptag">MySQL</span>
+        <span class="ptag">Database</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-header reveal">
+    <span class="sec-num">// 03 — Education</span>
+    <h2 class="sec-title">Academic <em>Path</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="edu-list">
+    <div class="edu-row reveal">
+      <div class="edu-index">01</div>
+      <div class="edu-main">
+        <h3>Bachelor of Computer Applications</h3>
+        <p>Global College of Management IT & Commerce, Hubli &nbsp;·&nbsp; Karnataka University, Dharwad</p>
+      </div>
+      <div class="edu-badge">BCA Graduate</div>
+    </div>
+    <div class="edu-row reveal" style="transition-delay:0.12s">
+      <div class="edu-index">02</div>
+      <div class="edu-main">
+        <h3>Secondary Pre-University Course</h3>
+        <p>Smt. Basamma Katarki PU College, Koppal</p>
+      </div>
+      <div class="edu-badge">Pre-University</div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATE -->
+<section>
+  <div class="sec-header reveal">
+    <span class="sec-num">// 04 — Certificate</span>
+    <h2 class="sec-title">Credential<em>s</em></h2>
+    <div class="sec-line"></div>
+  </div>
+  <div class="cert-wrap reveal">
+    <div class="cert-side"></div>
+    <div class="cert-body">
+      <div class="cert-label">Internship Certificate</div>
+      <h3>Data Science Training Program</h3>
+      <p>Apponix Academy &nbsp;·&nbsp; Completed 24 May 2025</p>
+    </div>
+  </div>
+</section>
+
+<!-- LANGUAGES & INTERESTS -->
+<section style="padding-top: 0;">
+  <div class="two-col reveal">
+    <div>
+      <span class="sec-num">// 05 — Languages</span>
+      <h3 style="font-size:1.4rem;font-weight:800;margin-top:0.5rem;">I Speak</h3>
+      <div class="chip-group">
+        <span class="chip">Kannada</span>
+        <span class="chip">English</span>
+        <span class="chip">Hindi</span>
+      </div>
+    </div>
+    <div>
+      <span class="sec-num">// 06 — Interests</span>
+      <h3 style="font-size:1.4rem;font-weight:800;margin-top:0.5rem;">Off the Clock</h3>
+      <div class="chip-group">
+        <span class="chip">Coding</span>
+        <span class="chip">Problem Solving</span>
+        <span class="chip">Cricket</span>
+        <span class="chip">Volleyball</span>
+        <span class="chip">Kabaddi</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-wrap">
+    <div class="contact-left">
+      <span class="sec-num">// 07 — Contact</span>
+      <h2 class="sec-title" style="margin-top:0.5rem;">Let's <em>Connect</em></h2>
+      <div class="sec-line"></div>
+      <p>Open to new opportunities, collaborations, or just a good conversation. Reach out anytime.</p>
+    </div>
+    <div>
+      <div class="contact-links">
+        <a href="mailto:santosh7304c@gmail.com" class="clink">
+          <div class="clink-icon">✉️</div>
+          <div class="clink-info">
+            <span>Email</span>
+            <strong>santosh7304c@gmail.com</strong>
+          </div>
+        </a>
+        <a href="tel:+918951195679" class="clink">
+          <div class="clink-icon">📞</div>
+          <div class="clink-info">
+            <span>Phone</span>
+            <strong>+91 8951195679</strong>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>&lt;SBK /&gt;</span>
+  <span>© 2025 Santosh B Kori — Karnataka, India</span>
+</footer>
+
+<script>
+// Cursor
+const cur = document.getElementById('cur');
+const trail = document.getElementById('trail');
+let mx=0,my=0,tx=0,ty=0;
+document.addEventListener('mousemove', e => { mx=e.clientX; my=e.clientY; });
+(function loop() {
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+  tx+=(mx-tx)*0.1; ty+=(my-ty)*0.1;
+  trail.style.left=tx+'px'; trail.style.top=ty+'px';
+  requestAnimationFrame(loop);
+})();
+document.querySelectorAll('a,button,.proj-card,.chip,.skill-item,.clink').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{ cur.style.width='16px'; cur.style.height='16px'; });
+  el.addEventListener('mouseleave',()=>{ cur.style.width='8px'; cur.style.height='8px'; });
+});
+
+// Particles
+const canvas = document.getElementById('particles');
+const ctx = canvas.getContext('2d');
+let W,H,pts=[];
+function resize(){ W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
+resize(); window.addEventListener('resize',resize);
+for(let i=0;i<80;i++) pts.push({ x:Math.random()*2000, y:Math.random()*1200, vx:(Math.random()-.5)*.3, vy:(Math.random()-.5)*.3, r:Math.random()*1.5+0.5, a:Math.random() });
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  pts.forEach(p=>{
+    p.x+=p.vx; p.y+=p.vy;
+    if(p.x<0)p.x=W; if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H; if(p.y>H)p.y=0;
+    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(0,245,196,${p.a*0.35})`; ctx.fill();
+  });
+  pts.forEach((a,i)=>{
+    pts.slice(i+1).forEach(b=>{
+      const d=Math.hypot(a.x-b.x,a.y-b.y);
+      if(d<120){ ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
+        ctx.strokeStyle=`rgba(0,245,196,${0.06*(1-d/120)})`; ctx.lineWidth=.5; ctx.stroke(); }
+    });
+  });
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+// Typing effect
+const roles = ['Python Developer', 'Data Enthusiast', 'BCA Graduate', 'Problem Solver'];
+let ri=0,ci=0,del=false;
+const typed = document.getElementById('typed');
+setInterval(()=>{
+  const word=roles[ri];
+  if(!del){ typed.textContent=word.slice(0,++ci); if(ci===word.length){del=true; setTimeout(()=>{},1200);} }
+  else { typed.textContent=word.slice(0,--ci); if(ci===0){del=false;ri=(ri+1)%roles.length;} }
+},del?60:110);
+
+// Scroll reveal
+const ro = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('show'); } });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+// Skill bars
+const so = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-fill').forEach((f,i)=>{
+        setTimeout(()=>{ f.style.transform=`scaleX(${f.dataset.w})`; f.classList.add('go'); },i*150);
+      });
+    }
+  });
+},{threshold:0.3});
+const sg=document.getElementById('skills-grid');
+if(sg)so.observe(sg);
+</script>
+</body>
+</html>
